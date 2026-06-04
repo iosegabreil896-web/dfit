@@ -1,0 +1,532 @@
+```html
+<!DOCTYPE html>
+<html lang="pt" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>d+ fit academia | Treino de Alta Performance em Extremoz</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            yellow: '#FACC15', // Amarelo vibrante
+                            dark: '#0B0B0B',   // Preto de alta qualidade
+                            gray: '#1C1C1E',   // Cinza escuro para contraste
+                            light: '#F4F4F5'   // Texto claro
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Lucide Icons para ícones modernos -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* Toques suaves e otimização para ecrãs táteis */
+        body {
+            -webkit-tap-highlight-color: transparent;
+        }
+        .touch-target {
+            min-height: 44px;
+            min-width: 44px;
+        }
+    </style>
+</head>
+<body class="bg-brand-dark text-gray-100 font-sans antialiased">
+
+    <!-- Cabeçalho / Barra de Navegação -->
+    <header class="sticky top-0 z-50 bg-brand-dark/95 backdrop-blur-md border-b border-brand-yellow/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logótipo -->
+                <div class="flex-shrink-0 flex items-center">
+                    <span class="text-3xl font-extrabold tracking-tighter text-white">
+                        d<span class="text-brand-yellow">+</span> fit <span class="text-xs uppercase tracking-widest block text-brand-yellow font-medium mt-[-4px]">academia</span>
+                    </span>
+                </div>
+
+                <!-- Menu de Navegação para Computadores -->
+                <nav class="hidden md:flex space-x-8 text-sm font-semibold tracking-wide uppercase">
+                    <a href="#inicio" class="text-brand-yellow hover:text-white transition duration-300">Início</a>
+                    <a href="#modalidades" class="text-gray-300 hover:text-brand-yellow transition duration-300">Modalidades</a>
+                    <a href="#planos" class="text-gray-300 hover:text-brand-yellow transition duration-300">Planos</a>
+                    <a href="#horarios" class="text-gray-300 hover:text-brand-yellow transition duration-300">Horários</a>
+                    <a href="#contato" class="text-gray-300 hover:text-brand-yellow transition duration-300">Contacto</a>
+                </nav>
+
+                <!-- Botão de Inscrição no Computador -->
+                <div class="hidden md:block">
+                    <a href="https://wa.me/5584992241982?text=Olá!%20Quero%20conhecer%20a%20d+%20fit%20academia%20e%20fazer%20a%20minha%20matrícula!" 
+                       target="_blank" 
+                       class="bg-brand-yellow text-brand-dark px-6 py-3 rounded-full font-bold text-sm tracking-wider uppercase transition duration-300 transform hover:scale-105 flex items-center gap-2 touch-target">
+                        <i data-lucide="phone" class="w-4 h-4"></i> Inscrever Agora
+                    </a>
+                </div>
+
+                <!-- Botão do Menu para Telemóveis (Maior para facilitar o toque) -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-400 hover:text-brand-yellow p-2 touch-target focus:outline-none" aria-label="Abrir Menu">
+                        <i data-lucide="menu" class="w-8 h-8"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu de Navegação para Telemóveis -->
+        <div id="mobile-menu" class="hidden md:hidden bg-brand-gray border-b border-brand-yellow/10 py-6 px-4 transition-all duration-300">
+            <div class="flex flex-col space-y-5 text-center font-bold tracking-wider uppercase">
+                <a href="#inicio" class="mobile-link text-brand-yellow py-3 text-lg border-b border-white/5">Início</a>
+                <a href="#modalidades" class="mobile-link text-gray-300 hover:text-brand-yellow py-3 text-lg border-b border-white/5">Modalidades</a>
+                <a href="#planos" class="mobile-link text-gray-300 hover:text-brand-yellow py-3 text-lg border-b border-white/5">Planos</a>
+                <a href="#horarios" class="mobile-link text-gray-300 hover:text-brand-yellow py-3 text-lg border-b border-white/5">Horários</a>
+                <a href="#contato" class="mobile-link text-gray-300 hover:text-brand-yellow py-3 text-lg">Contacto</a>
+                <a href="https://wa.me/5584992241982?text=Olá!%20Quero%20conhecer%20a%20d+%20fit%20academia%20e%20fazer%20a%20minha%20matrícula!" 
+                   target="_blank" 
+                   class="bg-brand-yellow text-brand-dark py-4 rounded-xl font-bold tracking-wider uppercase flex justify-center items-center gap-2 mt-4 touch-target">
+                    <i data-lucide="phone" class="w-5 h-5"></i> Inscrever Agora
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Secção Principal (Hero) -->
+    <section id="inicio" class="relative bg-brand-dark pt-12 pb-24 overflow-hidden flex items-center min-h-[85vh]">
+        <!-- Detalhe visual de luz de fundo -->
+        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[320px] h-[320px] bg-brand-yellow/5 rounded-full blur-[100px] pointer-events-none"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Conteúdo Escrito -->
+                <div class="lg:col-span-7 space-y-8 text-center lg:text-left">
+                    <span class="inline-flex items-center gap-2 bg-brand-yellow/10 text-brand-yellow px-4 py-2 rounded-full text-xs font-bold tracking-widest uppercase">
+                        <span class="w-2.5 h-2.5 bg-brand-yellow rounded-full animate-ping"></span> Treino de Alta Performance
+                    </span>
+                    
+                    <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-tight">
+                        FORÇA, FOCO E <br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-yellow to-yellow-500">
+                            RESULTADOS.
+                        </span>
+                    </h1>
+                    
+                    <p class="text-gray-400 text-base sm:text-lg max-w-xl mx-auto lg:mx-0">
+                        Serviços altamente especializados em treino muscular no centro de Extremoz - RN. Alcance os seus objetivos com a melhor equipa.
+                    </p>
+                    
+                    <!-- Botões de Ação Otimizados para Telemóveis -->
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <a href="#planos" class="bg-brand-yellow text-brand-dark px-8 py-4 rounded-xl font-extrabold tracking-wider uppercase text-center transition duration-300 flex items-center justify-center gap-3 touch-target">
+                            <i data-lucide="trending-up" class="w-5 h-5"></i> Ver Nossos Planos
+                        </a>
+                        <a href="#horarios" class="border border-brand-yellow/40 text-white hover:border-brand-yellow px-8 py-4 rounded-xl font-bold tracking-wider uppercase text-center transition duration-300 flex items-center justify-center gap-3 bg-brand-dark/50 touch-target">
+                            <i data-lucide="clock" class="w-5 h-5"></i> Ver Horários
+                        </a>
+                    </div>
+
+                    <!-- Dados rápidos -->
+                    <div class="grid grid-cols-3 gap-2 pt-6 border-t border-brand-yellow/10 max-w-sm mx-auto lg:mx-0">
+                        <div class="text-center lg:text-left">
+                            <p class="text-xl font-bold text-white">Anual</p>
+                            <p class="text-[10px] text-brand-yellow uppercase tracking-wider font-semibold">R$ 49,99/mês</p>
+                        </div>
+                        <div class="text-center lg:text-left border-x border-brand-yellow/10 px-2">
+                            <p class="text-xl font-bold text-white">100%</p>
+                            <p class="text-[10px] text-brand-yellow uppercase tracking-wider font-semibold">Foco Muscular</p>
+                        </div>
+                        <div class="text-center lg:text-left">
+                            <p class="text-xl font-bold text-white">Centro</p>
+                            <p class="text-[10px] text-brand-yellow uppercase tracking-wider font-semibold">Extremoz - RN</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card de Destaque -->
+                <div class="lg:col-span-5 relative">
+                    <div class="relative mx-auto max-w-sm bg-brand-gray p-6 sm:p-8 rounded-3xl border border-brand-yellow/15 shadow-2xl overflow-hidden">
+                        <div class="space-y-6">
+                            <div class="flex justify-between items-start">
+                                <div class="bg-brand-yellow/20 p-3 rounded-2xl text-brand-yellow">
+                                    <i data-lucide="dumbbell" class="w-7 h-7"></i>
+                                </div>
+                                <span class="bg-brand-yellow/10 text-brand-yellow px-3 py-1 rounded-md text-xs font-bold uppercase tracking-wider">
+                                    Especialidade
+                                </span>
+                            </div>
+                            
+                            <h3 class="text-2xl font-black text-white">Treino Muscular</h3>
+                            <p class="text-gray-400 text-sm leading-relaxed">
+                                Oferecemos acompanhamento focado e especializado em musculação, garantindo a execução biomecanicamente correta para acelerar a sua evolução de forma segura.
+                            </p>
+                            
+                            <div class="border-t border-brand-yellow/10 pt-4 space-y-3 text-sm text-gray-300">
+                                <div class="flex items-center gap-3">
+                                    <i data-lucide="check" class="text-brand-yellow w-5 h-5 flex-shrink-0"></i>
+                                    <span>Planos de Treino Focados</span>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <i data-lucide="check" class="text-brand-yellow w-5 h-5 flex-shrink-0"></i>
+                                    <span>Equipamentos Modernos</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Secção de Modalidades -->
+    <section id="modalidades" class="bg-brand-gray py-20 border-t border-brand-yellow/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-brand-yellow text-xs font-bold tracking-widest uppercase block mb-2">Serviços Disponíveis</span>
+                <h2 class="text-3xl font-extrabold text-white tracking-tight">O que temos para si</h2>
+                <p class="text-gray-400 mt-2 text-sm sm:text-base">
+                    Foco total em musculação e no desenvolvimento físico de alto rendimento.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Card 1 -->
+                <div class="bg-brand-dark p-6 sm:p-8 rounded-2xl border border-brand-yellow/10 flex flex-col justify-between">
+                    <div>
+                        <div class="text-brand-yellow mb-4 inline-block">
+                            <i data-lucide="shield-check" class="w-10 h-10"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">Treino Muscular</h3>
+                        <p class="text-gray-400 text-sm">
+                            Exercícios focados no ganho de massa, tonificação e aumento real da força.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-brand-dark p-6 sm:p-8 rounded-2xl border border-brand-yellow/20 flex flex-col justify-between relative shadow-lg">
+                    <span class="absolute top-4 right-4 bg-brand-yellow text-brand-dark text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded">Foco</span>
+                    <div>
+                        <div class="text-brand-yellow mb-4 inline-block">
+                            <i data-lucide="zap" class="w-10 h-10"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">Alta Performance</h3>
+                        <p class="text-gray-400 text-sm">
+                            Estratégias de treino direcionadas para superar limites e melhorar a resistência física.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-brand-dark p-6 sm:p-8 rounded-2xl border border-brand-yellow/10 flex flex-col justify-between">
+                    <div>
+                        <div class="text-brand-yellow mb-4 inline-block">
+                            <i data-lucide="heart" class="w-10 h-10"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">Saúde & Bem-Estar</h3>
+                        <p class="text-gray-400 text-sm">
+                            Atividades adaptadas para a melhoria da qualidade de vida, postura e saúde das articulações.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Secção de Planos e Preços -->
+    <section id="planos" class="bg-brand-dark py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-brand-yellow text-xs font-bold tracking-widest uppercase block mb-2">Preços e Condições</span>
+                <h2 class="text-3xl font-extrabold text-white tracking-tight">Escolha o seu Plano</h2>
+                <p class="text-gray-400 mt-2 text-sm">
+                    Preços transparentes com excelentes opções de poupança no plano anual e semestral.
+                </p>
+            </div>
+
+            <!-- Grelha de Planos -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+                
+                <!-- Plano Mensal -->
+                <div class="bg-brand-gray/40 p-6 sm:p-8 rounded-3xl border border-brand-yellow/5 flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs uppercase tracking-widest text-gray-400 font-bold block mb-2">Flexível</span>
+                        <h3 class="text-xl font-bold text-white">Plano Mensal</h3>
+                        
+                        <div class="my-6">
+                            <div class="flex items-baseline text-white">
+                                <span class="text-lg font-semibold">R$</span>
+                                <span class="text-4xl font-black">59,99</span>
+                                <span class="text-gray-400 ml-1 text-xs">/mês</span>
+                            </div>
+                            <span class="text-[10px] text-gray-500 block mt-1">Pague mensalmente sem fidelização</span>
+                        </div>
+
+                        <ul class="space-y-3 border-t border-brand-yellow/10 pt-4 text-xs text-gray-300">
+                            <li class="flex items-center gap-2">
+                                <i data-lucide="check" class="text-brand-yellow w-4 h-4"></i>
+                                <span>Treino Muscular Completo</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i data-lucide="check" class="text-brand-yellow w-4 h-4"></i>
+                                <span>Acesso Livre aos Horários</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="mt-6">
+                        <a href="https://wa.me/5584992241982?text=Olá!%20Gostaria%20de%20aderir%20ao%20Plano%20Mensal%20de%20R$59,99." 
+                           target="_blank" 
+                           class="block w-full py-3 text-center bg-brand-dark hover:bg-brand-yellow hover:text-brand-dark text-white rounded-xl font-bold text-xs tracking-wider uppercase transition duration-300 border border-brand-yellow/25 touch-target">
+                            Escolher Plano
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Plano Anual (Destaque) -->
+                <div class="bg-brand-gray p-6 sm:p-8 rounded-3xl border-2 border-brand-yellow flex flex-col justify-between relative transform md:-translate-y-2 shadow-xl">
+                    <span class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-brand-yellow text-brand-dark px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest">
+                        Mais Popular
+                    </span>
+                    
+                    <div>
+                        <span class="text-xs uppercase tracking-widest text-brand-yellow font-bold block mb-2 mt-2">Maior Desconto</span>
+                        <h3 class="text-xl font-bold text-white">Plano Anual</h3>
+                        
+                        <div class="my-6">
+                            <div class="flex items-baseline text-white">
+                                <span class="text-xs font-semibold mr-1">12x de</span>
+                                <span class="text-lg font-semibold">R$</span>
+                                <span class="text-4xl font-black text-brand-yellow">49,99</span>
+                            </div>
+                            <span class="text-[10px] text-gray-400 block mt-1">Excelente poupança a longo prazo</span>
+                        </div>
+
+                        <ul class="space-y-3 border-t border-brand-yellow/10 pt-4 text-xs text-gray-300">
+                            <li class="flex items-center gap-2">
+                                <i data-lucide="check" class="text-brand-yellow w-4 h-4"></i>
+                                <span>Acesso a Todos os Dias e Horários</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i data-lucide="check" class="text-brand-yellow w-4 h-4"></i>
+                                <span>Preço de Mensalidade Protegido</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="mt-6">
+                        <a href="https://wa.me/5584992241982?text=Olá!%20Gostaria%20de%20aderir%20ao%20Plano%20Anual%20de%2012x%20R$49,99!" 
+                           target="_blank" 
+                           class="block w-full py-3 text-center bg-brand-yellow hover:bg-yellow-500 text-brand-dark rounded-xl font-black text-xs tracking-wider uppercase transition duration-300 touch-target">
+                            Matricular Agora
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Plano Semestral -->
+                <div class="bg-brand-gray/40 p-6 sm:p-8 rounded-3xl border border-brand-yellow/5 flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs uppercase tracking-widest text-gray-400 font-bold block mb-2">Intermédio</span>
+                        <h3 class="text-xl font-bold text-white">Plano Semestral</h3>
+                        
+                        <div class="my-6">
+                            <div class="flex items-baseline text-white">
+                                <span class="text-xs font-semibold mr-1">6x de</span>
+                                <span class="text-lg font-semibold">R$</span>
+                                <span class="text-4xl font-black">54,99</span>
+                            </div>
+                            <span class="text-[10px] text-gray-500 block mt-1">Fidelidade de 6 meses</span>
+                        </div>
+
+                        <ul class="space-y-3 border-t border-brand-yellow/10 pt-4 text-xs text-gray-300">
+                            <li class="flex items-center gap-2">
+                                <i data-lucide="check" class="text-brand-yellow w-4 h-4"></i>
+                                <span>Treino Muscular Completo</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i data-lucide="check" class="text-brand-yellow w-4 h-4"></i>
+                                <span>Preço reduzido em relação ao mensal</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="mt-6">
+                        <a href="https://wa.me/5584992241982?text=Olá!%20Gostaria%20de%20aderir%20ao%20Plano%20Semestral%20de%206x%20R$54,99." 
+                           target="_blank" 
+                           class="block w-full py-3 text-center bg-brand-dark hover:bg-brand-yellow hover:text-brand-dark text-white rounded-xl font-bold text-xs tracking-wider uppercase transition duration-300 border border-brand-yellow/25 touch-target">
+                            Escolher Plano
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Secção de Horários -->
+    <section id="horarios" class="bg-brand-gray py-20 border-y border-brand-yellow/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                
+                <div class="lg:col-span-5 space-y-4">
+                    <span class="text-brand-yellow text-xs font-bold tracking-widest uppercase block">Disponibilidade</span>
+                    <h2 class="text-3xl font-extrabold text-white tracking-tight">Horários de Funcionamento</h2>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Funcionamos em horários alargados para podermos acolher os seus treinos a qualquer hora do dia. Venha fazer uma visita!
+                    </p>
+                    <div class="p-4 bg-brand-dark rounded-xl border border-brand-yellow/10 flex items-start gap-3">
+                        <i data-lucide="info" class="text-brand-yellow w-5 h-5 flex-shrink-0 mt-0.5"></i>
+                        <p class="text-xs text-gray-400">
+                            <strong>Feriados (Corpus Christi):</strong> Horários diferenciados das 08:00 às 12:00.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Tabela de Horários Otimizada para Telemóvel -->
+                <div class="lg:col-span-7 bg-brand-dark p-4 sm:p-6 rounded-2xl border border-brand-yellow/15 shadow-lg">
+                    <div class="flex items-center gap-3 mb-4 border-b border-brand-yellow/10 pb-3">
+                        <i data-lucide="clock" class="text-brand-yellow w-5 h-5"></i>
+                        <h3 class="text-lg font-bold text-white">Horários de Funcionamento</h3>
+                    </div>
+
+                    <div class="space-y-2 text-xs sm:text-sm">
+                        <div class="flex justify-between items-center py-2 border-b border-white/5">
+                            <span class="text-white">Segunda-feira</span>
+                            <span class="text-gray-300 font-mono">05:00 - 22:00</span>
+                        </div>
+                        <div class="flex justify-between items-center py-2 border-b border-white/5">
+                            <span class="text-white">Terça-feira</span>
+                            <span class="text-gray-300 font-mono">05:00 - 22:00</span>
+                        </div>
+                        <div class="flex justify-between items-center py-2 border-b border-white/5">
+                            <span class="text-white">Quarta-feira</span>
+                            <span class="text-gray-300 font-mono">05:00 - 22:00</span>
+                        </div>
+                        <div class="flex justify-between items-center py-2 border-b border-brand-yellow/10 bg-brand-yellow/5 px-2 rounded">
+                            <div class="flex flex-col">
+                                <span class="text-brand-yellow font-bold">Quinta-feira</span>
+                                <span class="text-[9px] uppercase text-brand-yellow/80">Corpus Christi / Feriado</span>
+                            </div>
+                            <span class="text-brand-yellow font-mono font-bold">08:00 - 12:00</span>
+                        </div>
+                        <div class="flex justify-between items-center py-2 border-b border-white/5">
+                            <span class="text-white">Sexta-feira</span>
+                            <span class="text-gray-300 font-mono">05:00 - 22:00</span>
+                        </div>
+                        <div class="flex justify-between items-center py-2 border-b border-white/5">
+                            <span class="text-white">Sábado</span>
+                            <span class="text-gray-300 font-mono">08:00 - 12:00 | 14:00 - 18:00</span>
+                        </div>
+                        <div class="flex justify-between items-center py-2 text-gray-500">
+                            <span>Domingo</span>
+                            <span class="font-bold text-red-500/80">Fechado</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto e Localização -->
+    <section id="contato" class="bg-brand-dark py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-brand-yellow text-xs font-bold tracking-widest uppercase block mb-2">Localização</span>
+                <h2 class="text-3xl font-extrabold text-white tracking-tight">Onde Estamos</h2>
+                <p class="text-gray-400 mt-2 text-sm">
+                    No coração do Centro de Extremoz - RN.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+                <!-- Informações Úteis -->
+                <div class="bg-brand-gray p-6 sm:p-8 rounded-3xl border border-brand-yellow/10 flex flex-col justify-between">
+                    <div class="space-y-6">
+                        <h3 class="text-xl font-bold text-white">Informações da Academia</h3>
+                        
+                        <div class="flex items-start gap-3">
+                            <i data-lucide="map-pin" class="text-brand-yellow w-5 h-5 mt-1 flex-shrink-0"></i>
+                            <div>
+                                <h4 class="text-white font-bold text-sm">Endereço</h4>
+                                <p class="text-gray-400 text-xs mt-0.5">Tv. Pedro Vasconcelos, 4D - Centro, Extremoz - RN, 59575-000</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3">
+                            <i data-lucide="phone" class="text-brand-yellow w-5 h-5 mt-1 flex-shrink-0"></i>
+                            <div>
+                                <h4 class="text-white font-bold text-sm">Telefone / WhatsApp</h4>
+                                <p class="text-brand-yellow font-bold text-base mt-0.5 font-mono">(84) 99224-1982</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 pt-4 border-t border-brand-yellow/10">
+                        <a href="https://wa.me/5584992241982?text=Olá!%20Gostaria%20de%20obter%20mais%20informações%20sobre%20a%20d+%20fit%20academia." 
+                           target="_blank" 
+                           class="w-full bg-brand-yellow text-brand-dark font-extrabold text-xs py-3.5 rounded-xl uppercase tracking-wider text-center flex justify-center items-center gap-2 touch-target">
+                            <i data-lucide="message-square" class="w-4 h-4"></i> Conversar pelo WhatsApp
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Mapa Simulado de Alta Qualidade -->
+                <div class="bg-brand-gray p-6 rounded-3xl border border-brand-yellow/10 flex flex-col justify-center items-center text-center min-h-[250px]">
+                    <div class="w-12 h-12 bg-brand-yellow text-brand-dark rounded-full flex items-center justify-center mb-4 shadow-lg animate-bounce">
+                        <i data-lucide="map-pin" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-white font-bold text-lg mb-2">Visite a nossa Academia</h3>
+                    <p class="text-gray-400 text-xs max-w-sm mb-4">
+                        Estamos localizados na Travessa Pedro Vasconcelos, mesmo no Centro da Cidade de Extremoz.
+                    </p>
+                    <a href="https://maps.google.com/?q=Tv.+Pedro+Vasconcelos,+4D+-+Centro,+Extremoz+-+RN" 
+                       target="_blank" 
+                       class="text-brand-yellow hover:underline text-xs font-bold flex items-center gap-1.5 touch-target">
+                        <i data-lucide="external-link" class="w-4 h-4"></i> Abrir no GPS / Mapas
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rodapé -->
+    <footer class="bg-brand-dark text-gray-600 py-10 border-t border-brand-yellow/10 text-center text-xs">
+        <p>&copy; 2026 d+ fit academia. Todos os direitos reservados.</p>
+        <p class="mt-1">Extremoz - Rio Grande do Norte</p>
+    </footer>
+
+    <!-- Botão Flutuante do WhatsApp para Telemóvel -->
+    <a href="https://wa.me/5584992241982?text=Olá!%20Gostaria%20de%20obter%20mais%20informações%20sobre%20a%20academia." 
+       target="_blank" 
+       class="fixed bottom-5 right-5 z-50 bg-emerald-500 hover:bg-emerald-600 text-white p-3.5 rounded-full shadow-2xl transition duration-300 flex items-center justify-center border-2 border-brand-dark touch-target" 
+       aria-label="Contacto por WhatsApp">
+        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.513 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.731-1.456L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.37 9.864-9.799.002-2.63-1.023-5.101-2.885-6.963C16.588 2.023 14.111.999 11.99.999c-5.444 0-9.866 4.372-9.87 9.802-.001 1.772.487 3.5 1.413 5.011l-.99 3.613 3.73-.967z"/>
+        </svg>
+    </a>
+
+    <!-- Lógica JavaScript -->
+    <script>
+        // Inicializa os ícones Lucide
+        lucide.createIcons();
+
+        // Controlos do Menu de Telemóvel
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
+
+```
